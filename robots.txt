@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marecs.github.io/sadenice/sitemap.xml
+Sitemap: https://sadenice.turnus.sk/sitemap.xml
