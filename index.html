@@ -491,6 +491,80 @@
         background: var(--sun);
         color: #0d1f17;
       }
+      dialog {
+        max-height: 92vh;
+        overflow: auto;
+      }
+      .demo {
+        display: none;
+        place-items: center;
+        height: 150px;
+        font-size: 4.5rem;
+        background: var(--tint);
+      }
+      .dcat {
+        display: inline-block;
+        background: var(--tint);
+        font-weight: 700;
+        font-size: 0.82rem;
+        padding: 3px 12px;
+        border-radius: 99px;
+        margin-bottom: 10px;
+      }
+      .chips {
+        list-style: none;
+        margin: 0 0 12px;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chips li {
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 4px 10px;
+        font-size: 0.86rem;
+        line-height: 1.35;
+      }
+      .chips b {
+        display: block;
+        font-size: 0.72rem;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .tip {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--tint);
+        font-size: 0.93rem;
+      }
+      .tip strong {
+        display: block;
+        margin-bottom: 2px;
+      }
+      .tip p {
+        color: var(--ink);
+      }
+      .dact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+      .dact a {
+        padding: 10px 16px;
+        border-radius: 99px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        background: var(--sun);
+        color: #0d1f17;
+      }
+      .dact a + a {
+        background: var(--green);
+        color: #fff;
+      }
       .gal {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -746,9 +820,25 @@
     <dialog id="dlg">
       <form method="dialog"><button aria-label="Zavrieť">✕</button></form>
       <img id="dimg" alt="" />
+      <div class="demo" id="demo"></div>
       <div class="body">
+        <span class="dcat" id="dcat"></span>
         <h3 id="dname"></h3>
+        <ul class="chips" id="dchips"></ul>
         <p id="ddesc"></p>
+        <div class="tip" id="dtip">
+          <strong>🌱 Pestovanie (orientačne)</strong>
+          <p id="dtipt"></p>
+        </div>
+        <div class="dact" id="dact">
+          <a
+            href="https://docs.google.com/spreadsheets/d/1HTwtNnTnk6LsmR_41G8cXXkM19rPj8e32Xt6GB9nqyA/edit?pli=1"
+            target="_blank"
+            rel="noopener"
+            >📋 Cena a dostupnosť</a
+          >
+          <a href="tel:+421905679435">📞 Poradíme: 0905 679 435</a>
+        </div>
       </div>
     </dialog>
 
@@ -889,25 +979,110 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           )
           .join("") +
         `<button class="cat" data-k="all" aria-pressed="false"><i>🌱</i>Všetko<b>${items.length}</b></button>`;
-      function openDlg(src, name, desc) {
-        const im = $("dimg");
+      // ===== DOPLŇUJÚCE ÚDAJE K ODRODÁM (zobrazia sa v okne po kliknutí) =====
+      const FACTS = {
+        Slovakia: [["Zrelosť", "veľmi skorá"], ["Použitie", "voľná pôda"], ["Plod", "kónický, žltozelený"]],
+        Andrea: [["Zrelosť", "stredne neskorá"], ["Použitie", "záhon aj fóliovník"], ["Plod", "zašpicatený"]],
+        Amy: [["Výška", "okolo 50 cm"], ["Plod", "~13 cm, svetlozelený"], ["Dužina", "~6 mm"], ["Použitie", "fóliovník aj záhon"]],
+        Amyka: [["Typ", "hybrid F1"], ["Plod", "krémový"]],
+        "Kápia Rubínová": [["Zrelosť", "skorá"], ["Použitie", "voľná pôda"]],
+        "Kvadry F1": [["Typ", "hybrid F1, maďarský"], ["Rastové obdobie", "~63 dní"], ["Plod", "~10 × 7,5 cm"], ["Farba", "z bledožltej do červenej"]],
+        PCR: [["Zrelosť", "veľmi skorá"], ["Použitie", "fóliovník, skleník"]],
+        "Garam F1": [["Typ", "hybrid F1"], ["Pálivosť", "mierna"]],
+        "Alma jabĺčková": [["Plod", "takmer guľatý"], ["Použitie", "voľná pôda"]],
+        Kristián: [["Druh", "Capsicum annuum"], ["Pálivosť", "pálivá"]],
+        Damián: [["Druh", "Capsicum annuum"], ["Pálivosť", "pálivá"]],
+        Jalapeňo: [["Pálivosť", "~5 000 SHU (stredná)"]],
+        "Carolina Reaper": [["Druh", "Capsicum chinense"], ["Pálivosť", "extrémna"]],
+        "Habanero Red": [["Druh", "Capsicum chinense"], ["Pálivosť", "100 000–350 000 SHU"]],
+        "Tornádo F1": [["Typ", "hybrid F1"], ["Rast", "tyčkový"], ["Plod", "červený, 6–8 cm"]],
+        "Tipo F1": [["Rast", "tyčkový"]],
+        Cristal: [["Typ", "hybrid F1"], ["Rast", "tyčkový, po 6–8 strapcoch sám prestane rásť"], ["Odolnosť", "plesň zemiaková"]],
+        Start: [["Rast", "tyčkový"], ["Pôvod", "prvý český hybrid rajčiaka"]],
+        "Niki Zel F1": [["Typ", "hybrid F1"], ["Rast", "tyčkový"], ["Zrelosť", "veľmi skorá"], ["Použitie", "najmä fóliovník"]],
+        "Jergus F1": [["Typ", "hybrid F1"], ["Rast", "tyčkový"], ["Zrelosť", "stredne skorá"], ["Plod", "~400 g, rebrovaný"]],
+        Jahodo: [["Rast", "tyčkový"]],
+        Vilma: [["Rast", "kríčkový, balkónový"], ["Plod", "červený"]],
+        Bajaja: [["Rast", "kríčkový, balkónový"]],
+        Homestead: [["Rast", "kríčkový (určitý)"]],
+        "San Marzano": [["Plod", "podlhovastý, slivkovitý"], ["Použitie", "omáčky, pretlaky"]],
+        "Indigo Rose": [["Plod", "fialová šupka na slnku"]],
+        "Tekvica Hokaido": [["Šupka", "jedlá"], ["Chuť", "orieškovitá"]],
+        "Tekvica Goliáš": [["Druh", "Cucurbita maxima"]],
+        "Melón červený Crimsonsweet": [["Druh", "vodový melón"]],
+        "Uhorky hladké fóliové saladin f1": [["Typ", "hybrid F1"], ["Použitie", "fóliovník"]],
+        "Jahody stálorodiace": [["Plodenie", "opakovane od júna do jesene"]],
+      };
+      // ===== TIPY NA PESTOVANIE: prvé zhodné pravidlo vyhrá, inak sa použije tip kategórie =====
+      const TIPS = [
+        [/Kristián|Damián|Jalapeňo|Reaper|Habanero|Feferónka/, "Chilli potrebuje teplo a slnko; čím teplejšie leto, tým výraznejšia pálivosť. Hodí sa na záhon aj do veľkých kvetináčov. Pri zbere pálivých odrôd používajte rukavice."],
+        [/^Vilma|^Bajaja|Homestead/, "Kríčkový typ – zálistky sa nezaštipujú. Sadiť po polovici mája, pravidelne zalievať ku koreňom."],
+        [/^Mäta/, "Rýchlo rastie a rozrastá sa podzemkami, preto ju najlepšie pestujte v nádobe alebo na ohraničenom záhone. Znáša polotieň a rada má vlhšiu pôdu."],
+        [/Medovka/, "Nenáročná, znáša slnko aj polotieň. Listy zbierajte pred kvitnutím."],
+        [/Rozmarín/, "Potrebuje slnko a priepustnú pôdu. Na mráz je citlivý, preto ho najlepšie pestovať v nádobe a na zimu prenášať dovnútra."],
+        [/Levanduľa|Tymián|Materina|Oregáno|Šalvia|Majoránka/, "Stredomorská bylinka – slnečné miesto, priepustná pôda, neznáša zamokrenie. Dá sa pestovať aj v kvetináči."],
+        [/Bazalka/, "Teplomilná – sadiť až po polovici mája. Vrcholky zaštipujte a kvety odstraňujte, rastlina sa lepšie vetví."],
+        [/Ligurček/, "Viacročná mohutná bylina (okolo 1,5 m), potrebuje priestor a vlhšiu pôdu."],
+        [/Pažítka/, "Viacročná a nenáročná. Priebežne ju strihajte, aby dorastala nová vňať."],
+        [/Kôpor|Koriander|Petržlen|Zeler vňaťový/, "Má rada vlhšiu pôdu. Kôpor a koriander zle znášajú presádzanie, preto sa sadia opatrne a na trvalé miesto."],
+        [/^Uhorky/, "Teplomilné – sadiť po polovici mája, vo fóliovníku skôr. Zalievať vlažnou vodou a výdatne hnojiť. Popínavé odrody vyväzovať na oporu."],
+        [/Kaleráb|Kel |Karfiol|Brokolica|Kapusta/, "Vyžaduje vlhkú živnú pôdu, slnko a pravidelnú zálievku. Pred škodcami (napr. mlynárik kapustový) chráňte sieťou. Termín výsadby závisí od druhu."],
+        [/Cuketa|Tekvic/, "Teplomilné a náročné na živiny. Sadiť po polovici mája na slnko, potrebuje veľa priestoru (cuketa 80–100 cm, tekvice aj viac)."],
+        [/Zeler buľvový|Zeler stopkový/, "Náročný na vodu a živiny, preto pravidelne zalievať a hnojiť."],
+        [/^Pór/, "Sadí sa hlbšie do ryhy a postupne sa prihŕňa, vďaka čomu má dlhú bielu časť."],
+        [/Baklažán/, "Veľmi teplomilný – sadiť až po polovici mája, najlepšie na chránené teplé miesto alebo do fóliovníka."],
+        [/^Melón/, "Najteplomilnejšia z našich zelenín – hodí sa na teplé stanovište alebo do fóliovníka. Potrebuje veľa slnka a priestoru."],
+        [/Jahody/, "Sadiť na slnečné miesto, mulčovať, pravidelne zalievať a hnojiť. Stálorodiace plodia dlhšie, preto potrebujú viac živín."],
+      ];
+      const CATTIP = {
+        papriky: "Sadiť na slnečné závetrie po polovici mája, keď už nehrozia mrazy (do fóliovníka skôr). Orientačný spon 40 × 50 cm. Pravidelne zalievať, pôda by mala byť bohatá na živiny.",
+        rajciny: "Sadiť po polovici mája, do fóliovníka skôr. Orientačný spon 50 × 70 cm. Zalievať ku koreňom, nie na listy. Tyčkové vyväzovať a zaštipovať zálistky, kríčkové nezaštipovať.",
+        bylinky: "Sadiť na slnečné miesto po polovici mája. Vňať pravidelne zbierajte, rastlina sa vďaka tomu lepšie vetví.",
+        ostatne: "Sadiť po polovici mája na slnečné miesto, pravidelne zalievať a hnojiť. Termín výsadby závisí od druhu.",
+      };
+      function openDlg(src, item) {
+        const im = $("dimg"),
+          demo = $("demo");
         // najprv zrušíme starú fotku, aby sa nezobrazila predchádzajúca odroda
         im.onload = im.onerror = null;
         im.removeAttribute("src");
         im.style.display = "none";
+        demo.textContent = item ? item.e : "";
+        demo.style.display = item ? "grid" : "none";
         im.onload = () => {
           im.style.display = "";
+          demo.style.display = "none";
         };
         im.onerror = () => {
           im.style.display = "none";
+          demo.style.display = item ? "grid" : "none";
         };
         im.src = src;
-        $("dname").textContent = name;
-        $("ddesc").textContent = desc;
+        const det = !!item;
+        ["dcat", "dchips", "ddesc", "dtip", "dact", "dname"].forEach((id) => {
+          $(id).style.display = det ? "" : "none";
+        });
+        if (item) {
+          $("dcat").textContent = C[item.k][0] + " " + C[item.k][1];
+          $("dname").textContent = item.n;
+          $("ddesc").textContent = item.d;
+          const chips = $("dchips");
+          chips.innerHTML = "";
+          (FACTS[item.n] || []).forEach(([l, v]) => {
+            const li = document.createElement("li");
+            const b = document.createElement("b");
+            b.textContent = l;
+            li.append(b, v);
+            chips.append(li);
+          });
+          chips.style.display = chips.children.length ? "" : "none";
+          const rule = TIPS.find(([re]) => re.test(item.n));
+          $("dtipt").textContent = rule ? rule[1] : CATTIP[item.k];
+        }
         if (!dlg.open) dlg.showModal();
       }
       function show(i) {
-        openDlg(P(i.f), i.n, i.d);
+        openDlg(P(i.f), i);
       }
       function render() {
         const q = $("q").value.trim().toLowerCase();
@@ -968,7 +1143,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       ).join("");
       $("gal").onclick = (e) => {
         const im = e.target.closest("button")?.querySelector("img");
-        if (im) openDlg(im.src, "", "");
+        if (im) openDlg(im.src, null);
       };
       (function () {
         try {
