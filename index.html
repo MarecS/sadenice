@@ -624,6 +624,19 @@
       .gal button:hover img {
         transform: scale(1.05);
       }
+      .navbtn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 11px 18px;
+        border-radius: 99px;
+        background: var(--sun);
+        color: #0d1f17;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .navbtn:hover {
+        filter: brightness(1.07);
+      }
       .map img {
         width: 100%;
         height: auto;
@@ -804,6 +817,9 @@
             alt="Mapa – kde nás nájdete"
             onerror="this.remove()"
           />
+          <a class="navbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hlavn%C3%A1+2%2C+949+07+Nitra-Jan%C3%ADkovce" target="_blank" rel="noopener"
+            >🧭 Navigovať na Hlavná 2, Nitra-Janíkovce</a
+          >
         </div>
       </section>
 
@@ -820,7 +836,13 @@
           <dl>
             <div>
               <dt>📍 Adresa</dt>
-              <dd>Hlavná 2<br />Nitra-Janíkovce<br />949 07</dd>
+              <dd>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Hlavn%C3%A1+2%2C+949+07+Nitra-Jan%C3%ADkovce" target="_blank" rel="noopener"
+                  >Hlavná 2<br />Nitra-Janíkovce<br />949 07</a
+                >
+                <br />
+                <a class="navbtn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Hlavn%C3%A1+2%2C+949+07+Nitra-Jan%C3%ADkovce" target="_blank" rel="noopener">🧭 Navigovať</a>
+              </dd>
             </div>
             <div>
               <dt>✉️ Email</dt>
