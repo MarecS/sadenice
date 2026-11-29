@@ -461,9 +461,19 @@
       }
       dialog img {
         width: 100%;
+        aspect-ratio: 1 / 1;
         max-height: 52vh;
         object-fit: cover;
         display: block;
+        background: var(--tint);
+        transition: filter 0.25s;
+      }
+      dialog img.free {
+        aspect-ratio: auto;
+        object-fit: contain;
+      }
+      dialog img.blur {
+        filter: blur(6px);
       }
       dialog .body {
         padding: 18px 24px 24px;
@@ -960,7 +970,29 @@ Melón Centro F1|Hybridný melón|Melón Centro F1.jpg
 Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1280x600.webp`,
         ],
       };
-      const P = (x) => "./Obrazky/" + encodeURI(x);
+      const P = (x) => "./Obrazky/" + encodeURI(x); // pôvodná veľká fotka (záloha)
+      // Optimalizované verzie: t = miniatúra (160 px), g = galéria (480 px), m = detail (900 px)
+      const W = (f) => f.replace(/\.[^.]+$/, ".webp");
+      const V = (d) => (f) => "./Obrazky/" + d + "/" + encodeURI(W(f));
+      const PT = V("t"),
+        PG = V("g"),
+        PM = V("m");
+      const warm = new Set();
+      function prefetch(f) {
+        // veľká fotka sa začne sťahovať už pri prejdení myšou / dotyku, takže je pri kliknutí väčšinou pripravená
+        const u = PM(f);
+        if (warm.has(u)) return;
+        warm.add(u);
+        const i = new Image();
+        i.decoding = "async";
+        i.src = u;
+      }
+      function fb(el, f) {
+        // ak optimalizovaná fotka chýba, použije sa pôvodná
+        if (el.dataset.r) return el.parentNode.remove();
+        el.dataset.r = 1;
+        el.src = P(f);
+      }
       const items = Object.entries(C).flatMap(([k, [e, , , t]]) =>
         t.split("\n").map((l) => {
           const [n, d, f] = l.split("|");
@@ -1040,24 +1072,42 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         bylinky: "Sadiť na slnečné miesto po polovici mája. Vňať pravidelne zbierajte, rastlina sa vďaka tomu lepšie vetví.",
         ostatne: "Sadiť po polovici mája na slnečné miesto, pravidelne zalievať a hnojiť. Termín výsadby závisí od druhu.",
       };
-      function openDlg(src, item) {
+      function openDlg(f, item) {
         const im = $("dimg"),
           demo = $("demo");
-        // najprv zrušíme starú fotku, aby sa nezobrazila predchádzajúca odroda
         im.onload = im.onerror = null;
-        im.removeAttribute("src");
-        im.style.display = "none";
+        im.dataset.f = f;
+        im.classList.toggle("free", !item);
+        // 1) okamžite ukážeme malú (už stiahnutú) miniatúru, rozmazanú
+        im.classList.add("blur");
+        im.style.display = "";
         demo.textContent = item ? item.e : "";
-        demo.style.display = item ? "grid" : "none";
-        im.onload = () => {
-          im.style.display = "";
-          demo.style.display = "none";
-        };
+        demo.style.display = "none";
         im.onerror = () => {
           im.style.display = "none";
           demo.style.display = item ? "grid" : "none";
         };
-        im.src = src;
+        im.src = item ? PT(f) : PG(f);
+        // 2) na pozadí načítame veľkú verziu a vymeníme ju, keď je hotová
+        const big = new Image();
+        big.onload = () => {
+          if (im.dataset.f !== f) return;
+          im.onerror = null;
+          im.src = big.src;
+          im.style.display = "";
+          demo.style.display = "none";
+          im.classList.remove("blur");
+        };
+        big.onerror = () => {
+          if (im.dataset.f !== f) return;
+          im.onerror = () => {
+            im.style.display = "none";
+            demo.style.display = item ? "grid" : "none";
+          };
+          im.src = P(f);
+          im.classList.remove("blur");
+        };
+        big.src = PM(f);
         const det = !!item;
         ["dcat", "dchips", "ddesc", "dtip", "dact", "dname"].forEach((id) => {
           $(id).style.display = det ? "" : "none";
@@ -1082,7 +1132,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         if (!dlg.open) dlg.showModal();
       }
       function show(i) {
-        openDlg(P(i.f), i);
+        openDlg(i.f, i);
       }
       function render() {
         const q = $("q").value.trim().toLowerCase();
@@ -1115,7 +1165,12 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
             p.textContent = "";
             p.append(im);
           };
-          im.src = P(i.f);
+          im.onerror = () => {
+            im.onerror = null;
+            im.src = P(i.f);
+          };
+          im.src = PT(i.f);
+          b.onpointerenter = b.onfocus = b.ontouchstart = () => prefetch(i.f);
           b.onclick = () => show(i);
           box.append(b);
         });
@@ -1139,11 +1194,15 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         );
       $("gal").innerHTML = G.map(
         (f) =>
-          `<button aria-label="Zväčšiť fotku"><img loading="lazy" alt="" src="${P(f)}" onerror="this.parentNode.remove()"></button>`,
+          `<button data-f="${f}" aria-label="Zväčšiť fotku"><img loading="lazy" decoding="async" alt="" src="${PG(f)}" onerror="fb(this,'${f}')"></button>`,
       ).join("");
       $("gal").onclick = (e) => {
-        const im = e.target.closest("button")?.querySelector("img");
-        if (im) openDlg(im.src, null);
+        const b = e.target.closest("button");
+        if (b) openDlg(b.dataset.f, null);
+      };
+      $("gal").onpointerover = (e) => {
+        const b = e.target.closest("button");
+        if (b) prefetch(b.dataset.f);
       };
       (function () {
         try {
