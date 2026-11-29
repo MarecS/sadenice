@@ -972,7 +972,15 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       };
       const P = (x) => "./Obrazky/" + encodeURI(x); // pôvodná veľká fotka (záloha)
       // Optimalizované verzie: t = miniatúra (160 px), g = galéria (480 px), m = detail (900 px)
-      const W = (f) => f.replace(/\.[^.]+$/, ".webp");
+      // názov optimalizovanej fotky = názov bez diakritiky a medzier (napr. "Hruštičky žlté Perun.jpg" -> "hrusticky-zlte-perun.webp")
+      const W = (f) =>
+        f
+          .replace(/\.[^.]+$/, "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "") + ".webp";
       const V = (d) => (f) => "./Obrazky/" + d + "/" + encodeURI(W(f));
       const PT = V("t"),
         PG = V("g"),
@@ -1104,6 +1112,10 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
             im.style.display = "none";
             demo.style.display = item ? "grid" : "none";
           };
+          im.onload = () => {
+            im.style.display = "";
+            demo.style.display = "none";
+          };
           im.src = P(f);
           im.classList.remove("blur");
         };
@@ -1182,6 +1194,9 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         $("q").value = "";
         document.querySelectorAll(".cat").forEach((x) => x.setAttribute("aria-pressed", x === t));
         render();
+        // ak sme zascrollovaní nižšie, vrátime sa na začiatok produktov
+        const h = $("produkty").querySelector("h2");
+        if (h.getBoundingClientRect().top < 70) h.scrollIntoView({ block: "start" });
       };
       $("q").oninput = render;
       render();
