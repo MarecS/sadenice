@@ -472,6 +472,24 @@
         aspect-ratio: auto;
         object-fit: contain;
       }
+      /* veľký náhľad fotky z galérie */
+      dialog.big {
+        width: min(96vw, 1400px);
+        max-width: none;
+        overflow: hidden;
+        background: #050d09;
+      }
+      dialog.big img {
+        width: 100%;
+        height: min(88vh, 900px);
+        max-height: none;
+        object-fit: contain;
+        background: transparent;
+        cursor: zoom-out;
+      }
+      dialog.big .body {
+        display: none;
+      }
       dialog img.blur {
         filter: blur(6px);
       }
@@ -984,7 +1002,8 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       const V = (d) => (f) => "./Obrazky/" + d + "/" + encodeURI(W(f));
       const PT = V("t"),
         PG = V("g"),
-        PM = V("m");
+        PM = V("m"),
+        PL = V("l"); // l = veľká fotka pre galériu (1600 px)
       const warm = new Set();
       function prefetch(f) {
         // veľká fotka sa začne sťahovať už pri prejdení myšou / dotyku, takže je pri kliknutí väčšinou pripravená
@@ -1086,6 +1105,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         im.onload = im.onerror = null;
         im.dataset.f = f;
         im.classList.toggle("free", !item);
+        dlg.classList.toggle("big", !item);
         // 1) okamžite ukážeme malú (už stiahnutú) miniatúru, rozmazanú
         im.classList.add("blur");
         im.style.display = "";
@@ -1119,7 +1139,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           im.src = P(f);
           im.classList.remove("blur");
         };
-        big.src = PM(f);
+        big.src = item ? PM(f) : PL(f);
         const det = !!item;
         ["dcat", "dchips", "ddesc", "dtip", "dact", "dname"].forEach((id) => {
           $(id).style.display = det ? "" : "none";
@@ -1201,6 +1221,8 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       $("q").oninput = render;
       render();
       dlg.onclick = (e) => {
+        // klik na veľkú fotku z galérie ju zavrie
+        if (e.target.id === "dimg" && dlg.classList.contains("big")) return dlg.close();
         if (e.target === dlg) dlg.close();
       };
       const G =
