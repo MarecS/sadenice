@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- NÁVRHOVÁ VERZIA: obsahuje rezervačný zoznam priesad a aktuálne oznamy. Hlavná verzia je inde.html -->
 <html lang="sk">
   <head>
     <meta charset="UTF-8" />
@@ -22,6 +23,58 @@
       content="Predaj zeleninových a bylinných priesad, paprík a rajčín v Nitra-Janíkovce. Kontaktujte nás a vypestujte si zdravú úrodu!"
     />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f5b43" />
+    <meta property="og:locale" content="sk_SK" />
+    <meta property="og:site_name" content="Priesady Peter a Iveta" />
+    <!-- Adresa stránky: ak stránka beží na inej adrese (vlastná doména), nahraďte https://marecs.github.io/sadenice/ všade v súbore -->
+    <link rel="canonical" href="https://marecs.github.io/sadenice/" />
+    <meta property="og:url" content="https://marecs.github.io/sadenice/" />
+    <meta property="og:image" content="https://marecs.github.io/sadenice/Obrazky/hero-bg.jpg" />
+    <meta name="twitter:image" content="https://marecs.github.io/sadenice/Obrazky/hero-bg.jpg" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "GardenStore",
+  "name": "Priesady Peter a Iveta",
+  "description": "Predaj zeleninových a bylinných priesad (papriky, rajčiny, bylinky) v Nitre-Janíkovciach, pestujeme od roku 1992. Predaj osobným odberom.",
+  "url": "https://marecs.github.io/sadenice/",
+  "image": "https://marecs.github.io/sadenice/Obrazky/hero-bg.jpg",
+  "telephone": "+421905679435",
+  "email": "galovaivanitra@gmail.com",
+  "foundingDate": "1992",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Hlavná 2",
+    "addressLocality": "Nitra-Janíkovce",
+    "postalCode": "949 07",
+    "addressCountry": "SK"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "16:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "14:00",
+      "closes": "15:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/sadenicepeteraiveta.sk"
+  ],
+  "areaServed": "Nitra"
+}
+    </script>
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='90'>🌱</text></svg>"
@@ -487,6 +540,42 @@
         background: transparent;
         cursor: zoom-out;
       }
+      .gnav,
+      .gcount {
+        display: none;
+      }
+      dialog.big .gnav {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 46px;
+        height: 46px;
+        font-size: 1.8rem;
+        line-height: 1;
+        padding-bottom: 4px;
+        z-index: 2;
+      }
+      dialog.big .gprev {
+        left: 12px;
+      }
+      dialog.big .gnext {
+        right: 12px;
+      }
+      dialog.big .gcount {
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        font-size: 0.85rem;
+        padding: 3px 12px;
+        border-radius: 99px;
+        z-index: 2;
+      }
       dialog.big .body {
         display: none;
       }
@@ -592,6 +681,104 @@
       .dact a + a {
         background: var(--green);
         color: #fff;
+      }
+      .oznam {
+        background: var(--tom);
+        color: #fff;
+        text-align: center;
+        font-weight: 700;
+        padding: 9px 16px;
+        font-size: 0.95rem;
+      }
+      .oznam[hidden],
+      .season[hidden],
+      .lbar[hidden] {
+        display: none;
+      }
+      .hnote {
+        display: block;
+        margin-top: 6px;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      dialog .addbtn {
+        width: auto;
+        height: auto;
+        border-radius: 99px;
+        padding: 10px 16px;
+        background: var(--green);
+        color: #fff;
+        font: 700 0.92rem Manrope, sans-serif;
+      }
+      dialog .addbtn.alt {
+        background: var(--tint);
+        color: var(--ink);
+      }
+      .lbar {
+        position: fixed;
+        right: 16px;
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        z-index: 25;
+        border: 0;
+        border-radius: 99px;
+        padding: 13px 20px;
+        background: var(--sun);
+        color: #0d1f17;
+        font: 700 0.95rem Manrope, sans-serif;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+      .lbody {
+        padding: 22px 24px 24px;
+      }
+      .lbody h3 {
+        font-size: 1.15rem;
+        margin: 0 40px 8px 0;
+      }
+      .lnote {
+        font-size: 0.88rem;
+        margin-bottom: 12px;
+      }
+      .zrow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .zrow span {
+        flex: 1;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .zrow button {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+        background: var(--tint);
+        color: var(--ink);
+      }
+      .zrow b {
+        min-width: 24px;
+        text-align: center;
+      }
+      .lname,
+      .lprev {
+        width: 100%;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+      }
+      .lprev {
+        font-size: 0.85rem;
+        resize: vertical;
+      }
+      #ldlg {
+        width: min(480px, 94vw);
       }
       .gal {
         display: grid;
@@ -708,6 +895,7 @@
   </head>
   <body>
     <!-- ===== HLAVIČKA ===== -->
+    <div class="oznam" id="oznam" hidden></div>
     <header>
       <div class="wrap">
         <a class="logo" href="#domov">🌱 Priesady Peter a Iveta</a>
@@ -729,7 +917,7 @@
       <div class="hero" id="domov">
         <div class="wrap">
           <div>
-            <span class="season">🌸 Pripravujeme sezónu 2026 🌸</span>
+            <span class="season" id="season">🌸 Pripravujeme sezónu 2026 🌸</span>
             <h1>Priesady Peter a Iveta</h1>
             <p>Pestovaniu zeleninových priesad a byliniek sa venujeme už vyše 30 rokov</p>
             <div class="cta">
@@ -753,6 +941,7 @@
           <div>
             <h2>⏰ Otváracie hodiny</h2>
             <span class="badge" id="now"></span>
+            <span class="hnote" id="hnote"></span>
           </div>
           <div><small>Pondelok – Piatok</small><strong>16:00 – 18:00</strong></div>
           <div><small>Sobota</small><strong>14:00 – 15:00</strong></div>
@@ -871,6 +1060,9 @@
       <form method="dialog"><button aria-label="Zavrieť">✕</button></form>
       <img id="dimg" alt="" />
       <div class="demo" id="demo"></div>
+      <button class="gnav gprev" id="gprev" aria-label="Predchádzajúca fotka">‹</button>
+      <button class="gnav gnext" id="gnext" aria-label="Ďalšia fotka">›</button>
+      <span class="gcount" id="gcount"></span>
       <div class="body">
         <span class="dcat" id="dcat"></span>
         <h3 id="dname"></h3>
@@ -888,18 +1080,50 @@
             >📋 Cena a dostupnosť</a
           >
           <a href="tel:+421905679435">📞 Poradíme: 0905 679 435</a>
+          <button class="addbtn" id="dadd">➕ Pridať do zoznamu</button>
+        </div>
+      </div>
+    </dialog>
+
+    <button class="lbar" id="lbar" hidden>📝 Môj zoznam <b id="lcnt">0</b></button>
+    <dialog id="ldlg">
+      <form method="dialog"><button aria-label="Zavrieť">✕</button></form>
+      <div class="lbody">
+        <h3>📝 Môj zoznam priesad</h3>
+        <p class="lnote">
+          Nezáväzný zoznam, ktorý nám môžete poslať. Dostupnosť a cenu vám potvrdíme. Priesady predávame osobným odberom.
+        </p>
+        <div id="zlist"></div>
+        <input class="lname" id="zname" placeholder="Vaše meno (nepovinné)" autocomplete="name" />
+        <textarea class="lprev" id="zprev" rows="6" readonly aria-label="Text správy"></textarea>
+        <div class="dact">
+          <button class="addbtn" id="zsms">📱 Poslať SMS</button>
+          <button class="addbtn" id="zmail">✉️ Poslať e-mail</button>
+          <button class="addbtn alt" id="zcopy">📋 Kopírovať</button>
+          <button class="addbtn alt" id="zclear">🗑 Vymazať</button>
         </div>
       </div>
     </dialog>
 
     <script>
+      // ===== AKTUÁLNE OZNAMY (upravujte len tento blok) =====
+    //   const OZNAM = {
+    //     // pás nad hlavičkou; nechajte "" ak nechcete nič zobraziť
+    //     pas: "📣 Ukážka oznamu: tu môžete napísať aktuálnu informáciu pre zákazníkov",
+    //     // žltý štítok v úvode stránky; "" ho skryje
+    //     sezona: "🌸 Pripravujeme sezónu 2026 🌸",
+    //     // zmenené hodiny / zatvorené dni: od, do (RRRR-MM-DD) a text
+    //     vynimky: [
+    //       // { od: "2026-04-03", do: "2026-04-06", text: "Veľká noc: zatvorené" },
+    //     ],
+    //   };
       // ===== DÁTA: názov | popis | súbor fotky =====
       const C = {
         papriky: [
           "🌶️",
           "Papriky",
           "Sladké, štipľavé a chilli odrody",
-          `Slovakia|Veľmi skorá a úrodná odroda na pestovanie vo voľnej pôde. Plody sú žltozelené, kónické, previsnuté a aromatické; hodí sa do teplejších oblastí|SLOVAKIA.jpg
+          `Slovakia|Veľmi skorá a úrodná odroda na pestovanie vo voľnej pôde. Plody sú žltozelené, kónické, previsnuté a aromatické|SLOVAKIA.jpg
 Andrea|Stredne neskorá univerzálna odroda na záhon aj do fóliovníka, so zašpicatenými plodmi|andrea.webp
 Amy|Sladká biela (svetlozelená) paprika s trojuholníkovými plodmi dlhými okolo 13 cm a dužinou hrubou asi 6 mm. Rastlina je vysoká okolo 50 cm, hodí sa do fóliovníka aj na záhon|amy.jpg
 Amyka|Hybrid F1 sladkej papriky so svetlými, krémovými plodmi|amyka.jpg
@@ -916,7 +1140,7 @@ Feferónka Koral|Pálivá feferónka vhodná na nakladanie a ako korenie|paprika
 Baraní roh|Klasický typ papriky s dlhými zahnutými plodmi, univerzálne použitie|barani-roh.jpg
 Alma jabĺčková|Maďarská odroda s takmer guľatými plodmi v tvare jablka, vhodná do voľnej pôdy|PaprikaAlma.jpg
 Kvetináčová|Nízka kompaktná paprika vhodná do kvetináča na balkón|kvetinacova-viktoria.jpg
-Kristián|Pálivá chilli paprika (Capsicum annuum)|kristian_chilli_papricky.jpg
+Kristián|Pálivá chilli paprika (Capsicum annuum) s kompaktným vzrastom, rastlina je vysoká asi 40–60 cm|kristian_chilli_papricky.jpg
 Damián|Pálivá chilli paprika (Capsicum annuum)|damian.jpg
 Jalapeňo|Mexická chilli paprika so strednou pálivosťou (okolo 5 000 SHU); používa sa čerstvá, nakladaná aj plnená|jalapeno-jalastar-187-0.jpg
 Carolina Reaper|Extrémne pálivá paprika (Capsicum chinense), dlho držala rekord najpálivejšej na svete. Len pre skúsených|paprika_carolina_reaper.jpg
@@ -942,11 +1166,11 @@ Oxeheart|Veľkoplodý rajčiak typu býčie srdce s mäsitými srdcovitými plod
 Yellowstone|Odroda rajčiaka|yellowstone.avif
 Indigo Rose|Plody majú tmavofialovú šupku (antokyány) na miestach, kde na ne svieti slnko, vo vnútri sú červené|bio-paradajka-indigo-rose-lycopersicon-esculentum-semena-7-ks.jpg
 Niki Zel F1|Veľmi skorý tyčkový hybrid zo slovenského šľachtenia s rovnomernými okrúhlymi plodmi, vhodný najmä do fóliovníka|niki-zel-f1.jpg
-Zomok|Odroda rajčiaka|zomok.jpg
+Zomok|Stará maďarská odroda, skorá a robustná. Rastie do výšky okolo 150 cm a nesie stredne veľké okrúhle až oválne plody s hmotnosťou do 100 g, jemne sladkej chuti|zomok.jpg
 Mano|Odroda rajčiaka|3391_rajciny--mano--0-5g.webp
 Jergus F1|Stredne skorý tyčkový hybrid typu biftek: sploštené rebrované plody s hmotnosťou okolo 400 g, chuťou podobné starým odrodám|3530_rajciak-jedly-jergus-f1.png
 Bejbino|Hybrid F1 rajčiaka|bejbino.webp
-Jahodo|Tyčkový rajčiak so sladkou chuťou a šťavnatou dužinou|paradajka-Jahodo.jpg
+Jahodo|Tyčkový rajčiak z Hanej s výnimočne sladkou chuťou a šťavnatou dužinou, vhodný do šalátov, na omáčky aj na priamu konzumáciu|paradajka-Jahodo.jpg
 Spencer|Odroda rajčiaka|spencer.webp
 Hruštičky červené Radana|Červený rajčiak s malými plodmi hruškovitého tvaru|Hruštičky červené Radana.jpg
 Hruštičky žlté Perun|Žltý rajčiak s malými plodmi hruškovitého tvaru|Hruštičky žlté Perun.jpg
@@ -1062,7 +1286,8 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         `<button class="cat" data-k="all" aria-pressed="false"><i>🌱</i>Všetko<b>${items.length}</b></button>`;
       // ===== DOPLŇUJÚCE ÚDAJE K ODRODÁM (zobrazia sa v okne po kliknutí) =====
       const FACTS = {
-        Slovakia: [["Zrelosť", "veľmi skorá"], ["Použitie", "voľná pôda"], ["Plod", "kónický, žltozelený"]],
+        Zomok: [["Pôvod", "stará maďarská odroda"], ["Zrelosť", "skorá"], ["Výška", "~150 cm"], ["Plod", "okrúhly až oválny, do 100 g"]],
+        Slovakia: [["Zrelosť", "veľmi skorá"], ["Použitie", "voľná pôda"], ["Plod", "kónický, žltozelený, previsnutý"], ["Poznámka", "do najteplejších oblastí juhu; inde radšej do krytého priestoru"]],
         Andrea: [["Zrelosť", "stredne neskorá"], ["Použitie", "záhon aj fóliovník"], ["Plod", "zašpicatený"]],
         Amy: [["Výška", "okolo 50 cm"], ["Plod", "~13 cm, svetlozelený"], ["Dužina", "~6 mm"], ["Použitie", "fóliovník aj záhon"]],
         Amyka: [["Typ", "hybrid F1"], ["Plod", "krémový"]],
@@ -1071,7 +1296,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         PCR: [["Zrelosť", "veľmi skorá"], ["Použitie", "fóliovník, skleník"]],
         "Garam F1": [["Typ", "hybrid F1"], ["Pálivosť", "mierna"]],
         "Alma jabĺčková": [["Plod", "takmer guľatý"], ["Použitie", "voľná pôda"]],
-        Kristián: [["Druh", "Capsicum annuum"], ["Pálivosť", "pálivá"]],
+        Kristián: [["Druh", "Capsicum annuum"], ["Výška", "40–60 cm"], ["Spon", "40 × 40 cm"], ["Pálivosť", "pálivá"]],
         Damián: [["Druh", "Capsicum annuum"], ["Pálivosť", "pálivá"]],
         Jalapeňo: [["Pálivosť", "~5 000 SHU (stredná)"]],
         "Carolina Reaper": [["Druh", "Capsicum chinense"], ["Pálivosť", "extrémna"]],
@@ -1082,7 +1307,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         Start: [["Rast", "tyčkový"], ["Pôvod", "prvý český hybrid rajčiaka"]],
         "Niki Zel F1": [["Typ", "hybrid F1"], ["Rast", "tyčkový"], ["Zrelosť", "veľmi skorá"], ["Použitie", "najmä fóliovník"]],
         "Jergus F1": [["Typ", "hybrid F1"], ["Rast", "tyčkový"], ["Zrelosť", "stredne skorá"], ["Plod", "~400 g, rebrovaný"]],
-        Jahodo: [["Rast", "tyčkový"]],
+        Jahodo: [["Rast", "tyčkový"], ["Pôvod", "Haná"], ["Chuť", "výnimočne sladká"]],
         Vilma: [["Rast", "kríčkový, balkónový"], ["Plod", "červený"]],
         Bajaja: [["Rast", "kríčkový, balkónový"]],
         Homestead: [["Rast", "kríčkový (určitý)"]],
@@ -1185,8 +1410,108 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         }
         if (!dlg.open) dlg.showModal();
       }
+      // ===== ZOZNAM PRIESAD (ukladá sa v prehliadači návštevníka) =====
+      const ZKEY = "zoznamPriesad",
+        TEL = "+421905679435",
+        MAIL = "galovaivanitra@gmail.com";
+      let Z = {},
+        cur = null;
+      try {
+        Z = JSON.parse(localStorage.getItem(ZKEY) || "{}") || {};
+      } catch (e) {
+        Z = {};
+      }
+      const zSave = () => {
+        try {
+          localStorage.setItem(ZKEY, JSON.stringify(Z));
+        } catch (e) {}
+      };
+      function zText() {
+        const nm = $("zname").value.trim();
+        return (
+          "Dobrý deň, mám záujem o tieto priesady:\n" +
+          Object.entries(Z).map(([n, q]) => "- " + n + " × " + q).join("\n") +
+          (nm ? "\n\nMeno: " + nm : "") +
+          "\n\nĎakujem."
+        );
+      }
+      function zSync() {
+        const n = Object.keys(Z).length;
+        $("lbar").hidden = !n;
+        $("lcnt").textContent = Object.values(Z).reduce((a, b) => a + b, 0);
+        if (cur) $("dadd").textContent = Z[cur.n] ? "✔ V zozname (" + Z[cur.n] + "×), pridať ďalší" : "➕ Pridať do zoznamu";
+        if (!n && $("ldlg").open) $("ldlg").close();
+      }
+      function zRender() {
+        const box = $("zlist");
+        box.innerHTML = "";
+        Object.entries(Z).forEach(([n, q]) => {
+          const r = document.createElement("div");
+          r.className = "zrow";
+          const s = document.createElement("span");
+          s.textContent = n;
+          const mk = (txt, act, label) => {
+            const b = document.createElement("button");
+            b.textContent = txt;
+            b.dataset.n = n;
+            b.dataset.a = act;
+            b.setAttribute("aria-label", label);
+            return b;
+          };
+          const c = document.createElement("b");
+          c.textContent = q;
+          r.append(s, mk("−", "-", "Menej"), c, mk("+", "+", "Viac"), mk("✕", "x", "Odstrániť"));
+          box.append(r);
+        });
+        $("zprev").value = Object.keys(Z).length ? zText() : "";
+      }
+      $("zlist").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const n = b.dataset.n;
+        if (b.dataset.a === "+") Z[n] = Math.min(99, Z[n] + 1);
+        if (b.dataset.a === "-") Z[n] = Math.max(1, Z[n] - 1);
+        if (b.dataset.a === "x") delete Z[n];
+        zSave();
+        zSync();
+        zRender();
+      };
+      $("dadd").onclick = () => {
+        if (!cur) return;
+        Z[cur.n] = Math.min(99, (Z[cur.n] || 0) + 1);
+        zSave();
+        zSync();
+      };
+      $("lbar").onclick = () => {
+        zRender();
+        $("ldlg").showModal();
+      };
+      $("zname").oninput = () => ($("zprev").value = zText());
+      $("zsms").onclick = () => (location.href = "sms:" + TEL + "?&body=" + encodeURIComponent(zText()));
+      $("zmail").onclick = () =>
+        (location.href = "mailto:" + MAIL + "?subject=" + encodeURIComponent("Záujem o priesady") + "&body=" + encodeURIComponent(zText()));
+      $("zcopy").onclick = () => {
+        const b = $("zcopy"),
+          done = () => {
+            b.textContent = "✔ Skopírované";
+            setTimeout(() => (b.textContent = "📋 Kopírovať"), 1800);
+          };
+        if (navigator.clipboard) navigator.clipboard.writeText(zText()).then(done, () => $("zprev").select());
+        else $("zprev").select();
+      };
+      $("zclear").onclick = () => {
+        Z = {};
+        zSave();
+        zSync();
+      };
+      $("ldlg").onclick = (e) => {
+        if (e.target === $("ldlg")) $("ldlg").close();
+      };
+      zSync();
       function show(i) {
+        cur = i;
         openDlg(i.f, i);
+        zSync();
       }
       function render() {
         const q = $("q").value.trim().toLowerCase();
@@ -1255,10 +1580,41 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         (f) =>
           `<button data-f="${f}" aria-label="Zväčšiť fotku"><img loading="lazy" decoding="async" alt="" src="${PG(f)}" onerror="fb(this,'${f}')"></button>`,
       ).join("");
+      let gi = 0;
+      function gshow(i) {
+        cur = null;
+        gi = (i + G.length) % G.length;
+        openDlg(G[gi], null);
+        $("gcount").textContent = gi + 1 + " / " + G.length;
+        // susedné fotky načítame vopred, aby listovanie bolo plynulé
+        [gi + 1, gi - 1].forEach((j) => {
+          const im = new Image();
+          im.src = PL(G[(j + G.length) % G.length]);
+        });
+      }
       $("gal").onclick = (e) => {
         const b = e.target.closest("button");
-        if (b) openDlg(b.dataset.f, null);
+        if (b) gshow(G.indexOf(b.dataset.f));
       };
+      $("gprev").onclick = () => gshow(gi - 1);
+      $("gnext").onclick = () => gshow(gi + 1);
+      dlg.addEventListener("keydown", (e) => {
+        if (!dlg.classList.contains("big")) return;
+        if (e.key === "ArrowLeft") gshow(gi - 1);
+        if (e.key === "ArrowRight") gshow(gi + 1);
+      });
+      let sx = null;
+      dlg.addEventListener("touchstart", (e) => (sx = e.touches[0].clientX), { passive: true });
+      dlg.addEventListener(
+        "touchend",
+        (e) => {
+          if (sx === null || !dlg.classList.contains("big")) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          sx = null;
+          if (Math.abs(dx) > 50) gshow(gi + (dx < 0 ? 1 : -1));
+        },
+        { passive: true },
+      );
       $("gal").onpointerover = (e) => {
         const b = e.target.closest("button");
         if (b) prefetch(b.dataset.f);
@@ -1268,9 +1624,28 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           const d = new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Bratislava" })),
             w = d.getDay(),
             m = d.getHours() * 60 + d.getMinutes();
-          const o = w >= 1 && w <= 5 ? [960, 1080] : w === 6 ? [840, 900] : null,
-            on = o && m >= o[0] && m < o[1];
-          $("now").textContent = on ? "Práve otvorené" : "Práve zatvorené";
+          const iso = (x) =>
+            x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
+          const fmt = (s) => {
+            const [, mo, da] = s.split("-");
+            return Number(da) + ". " + Number(mo) + ".";
+          };
+          const today = iso(d),
+            soon = iso(new Date(d.getTime() + 14 * 864e5));
+          const ex = OZNAM.vynimky.find((v) => v.od <= today && today <= v.do);
+          const o = w >= 1 && w <= 5 ? [960, 1080] : w === 6 ? [840, 900] : null;
+          const on = !ex && o && m >= o[0] && m < o[1];
+          $("now").textContent = ex ? "Dnes: " + ex.text : on ? "Práve otvorené" : "Práve zatvorené";
+          $("hnote").textContent = OZNAM.vynimky
+            .filter((v) => v.do >= today && v.od <= soon && v !== ex)
+            .map((v) => "📅 " + v.text + " (" + fmt(v.od) + (v.od !== v.do ? " – " + fmt(v.do) : "") + ")")
+            .join(" · ");
+          if (OZNAM.pas) {
+            $("oznam").textContent = OZNAM.pas;
+            $("oznam").hidden = false;
+          }
+          if (OZNAM.sezona) $("season").textContent = OZNAM.sezona;
+          else $("season").hidden = true;
         } catch (e) {}
       })();
     </script>
