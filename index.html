@@ -614,7 +614,7 @@
       <div class="hero" id="domov">
         <div class="wrap">
           <div>
-            <span class="season">🌸 Pripravujeme sezónu 2027 🌸</span>
+            <span class="season">🌸 Pripravujeme sezónu 2026 🌸</span>
             <h1>Priesady Peter a Iveta</h1>
             <p>Pestovaniu zeleninových priesad a byliniek sa venujeme už vyše 30 rokov</p>
             <div class="cta">
@@ -889,16 +889,25 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           )
           .join("") +
         `<button class="cat" data-k="all" aria-pressed="false"><i>🌱</i>Všetko<b>${items.length}</b></button>`;
-      function show(i) {
+      function openDlg(src, name, desc) {
         const im = $("dimg");
-        im.style.display = "";
-        im.onerror = function () {
-          this.style.display = "none";
+        // najprv zrušíme starú fotku, aby sa nezobrazila predchádzajúca odroda
+        im.onload = im.onerror = null;
+        im.removeAttribute("src");
+        im.style.display = "none";
+        im.onload = () => {
+          im.style.display = "";
         };
-        im.src = P(i.f);
-        $("dname").textContent = i.n;
-        $("ddesc").textContent = i.d;
-        dlg.showModal();
+        im.onerror = () => {
+          im.style.display = "none";
+        };
+        im.src = src;
+        $("dname").textContent = name;
+        $("ddesc").textContent = desc;
+        if (!dlg.open) dlg.showModal();
+      }
+      function show(i) {
+        openDlg(P(i.f), i.n, i.d);
       }
       function render() {
         const q = $("q").value.trim().toLowerCase();
@@ -959,13 +968,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       ).join("");
       $("gal").onclick = (e) => {
         const im = e.target.closest("button")?.querySelector("img");
-        if (!im) return;
-        const d = $("dimg");
-        d.style.display = "";
-        d.src = im.src;
-        $("dname").textContent = "";
-        $("ddesc").textContent = "";
-        dlg.showModal();
+        if (im) openDlg(im.src, "", "");
       };
       (function () {
         try {
