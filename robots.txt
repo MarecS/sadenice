@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sadenice.turnus.sk/sitemap.xml
+Sitemap: https://sadenice-nitra.sk/sitemap.xml
