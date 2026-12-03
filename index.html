@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- NÁVRHOVÁ VERZIA: obsahuje rezervačný zoznam priesad a aktuálne oznamy. Hlavná verzia je inde.html -->
 <html lang="sk">
   <head>
     <meta charset="UTF-8" />
@@ -17,7 +16,7 @@
     />
     <meta name="author" content="Peter a Iveta Galová" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Priesady Peter a Iveta - Nitra Nitra-Janíkovce" />
+    <meta property="og:title" content="Priesady Peter a Iveta – Nitra-Janíkovce" />
     <meta
       property="og:description"
       content="Predaj zeleninových a bylinných priesad, paprík a rajčín v Nitra-Janíkovce. Kontaktujte nás a vypestujte si zdravú úrodu!"
@@ -79,12 +78,90 @@
       rel="icon"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='90'>🌱</text></svg>"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Písma sú uložené priamo na stránke (priečinok fonty/, licencia SIL OFL) – nič sa nenačítava z Googlu -->
+    <link rel="preload" href="./fonty/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonty/unbounded-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <style>
+      @font-face {
+        font-family: "Unbounded";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 500;
+        src: url("./fonty/unbounded-latin-500-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Unbounded";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 500;
+        src: url("./fonty/unbounded-latin-ext-500-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Unbounded";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 700;
+        src: url("./fonty/unbounded-latin-700-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Unbounded";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 700;
+        src: url("./fonty/unbounded-latin-ext-700-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400;
+        src: url("./fonty/manrope-latin-400-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 400;
+        src: url("./fonty/manrope-latin-ext-400-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 500;
+        src: url("./fonty/manrope-latin-500-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 500;
+        src: url("./fonty/manrope-latin-ext-500-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 700;
+        src: url("./fonty/manrope-latin-700-normal.woff2") format("woff2");
+        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+      }
+      @font-face {
+        font-family: "Manrope";
+        font-style: normal;
+        font-display: swap;
+        font-weight: 700;
+        src: url("./fonty/manrope-latin-ext-700-normal.woff2") format("woff2");
+        unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+      }
       :root {
         --bg: #f5f7f2;
         --ink: #0d1f17;
@@ -492,6 +569,35 @@
         display: block;
         font-weight: 700;
         line-height: 1.3;
+      }
+      .row .cn {
+        display: inline-block;
+        margin: 3px 6px 2px 0;
+        padding: 1px 9px;
+        border-radius: 999px;
+        background: var(--sun);
+        color: #0d1f17;
+        font-style: normal;
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+      .row .cn.st {
+        background: var(--tint);
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .row .cn.out {
+        background: var(--line);
+        color: var(--muted);
+      }
+      .row.vypredane strong,
+      .row.vypredane .ph {
+        opacity: 0.55;
+      }
+      .cinfo {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.85rem;
       }
       .row span span {
         display: block;
@@ -905,7 +1011,7 @@
         </nav>
         <a
           class="pill"
-          href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/edit?gid=0#gid=0"
+          href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/preview"
           target="_blank"
           rel="noopener"
           >📋 Cenník</a
@@ -923,7 +1029,7 @@
             <div class="cta">
               <a
                 class="btn"
-                href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/edit?gid=0#gid=0"
+                href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/preview"
                 target="_blank"
                 rel="noopener"
                 >📋 Aktuálny cenník</a
@@ -964,7 +1070,7 @@
                 Pestovaniu priesad paprík, rajčín a bylín sa venujeme už od roku 1992. Za tie roky
                 sme získali veľa skúseností. Každý rok pestujeme priesady s láskou a úsmevom. V
                 jarných mesiacoch sa venujeme najmä pestovaniu zeleninových a bylinných priesad.
-                Počas leta a jesenných mesiacoch prinášame na stánok na tržnici LIPA v Nitre
+                Počas letných a jesenných mesiacov prinášame na stánok na tržnici LIPA v Nitre
                 kvalitné domáce ovocie a zeleninu, ktorú dopestujeme.
               </p>
             </div>
@@ -985,6 +1091,7 @@
               <input type="search" id="q" placeholder="Hľadať odrodu…" aria-label="Hľadať odrodu" />
               <p class="sub" id="sub"></p>
               <div id="list"></div>
+              <p class="cinfo" id="cinfo" hidden></p>
             </div>
           </div>
         </div>
@@ -1074,7 +1181,7 @@
         </div>
         <div class="dact" id="dact">
           <a
-            href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/edit?gid=0#gid=0"
+            href="https://docs.google.com/spreadsheets/d/124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0/preview"
             target="_blank"
             rel="noopener"
             >📋 Cena a dostupnosť</a
@@ -1162,7 +1269,7 @@ Start|Tyčkový rajčiak, prvý český hybrid rajčiaka (Start F1)|paradajky-st
 Tomanova|Odroda rajčiaka zo slovenského šľachtenia (Zelseed)|priesada-rajciak-krickovy-tomanova-9390.jpeg
 Imunky|Odroda rajčiaka|IMUN.jpg
 Homestead|Americká odroda kríčkového (určitého) rastu, zvláda horúce a vlhké počasie|44061_homestead.webp
-Oxeheart|Veľkoplodý rajčiak typu býčie srdce s mäsitými srdcovitými plodmi|paradajka-oxheart.webp
+Oxheart|Veľkoplodý rajčiak typu býčie srdce s mäsitými srdcovitými plodmi|paradajka-oxheart.webp
 Yellowstone|Odroda rajčiaka|yellowstone.avif
 Indigo Rose|Plody majú tmavofialovú šupku (antokyány) na miestach, kde na ne svieti slnko, vo vnútri sú červené|bio-paradajka-indigo-rose-lycopersicon-esculentum-semena-7-ks.jpg
 Niki Zel F1|Veľmi skorý tyčkový hybrid zo slovenského šľachtenia s rovnomernými okrúhlymi plodmi, vhodný najmä do fóliovníka|niki-zel-f1.jpg
@@ -1272,6 +1379,135 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           return { k, e, n, d, f };
         }),
       );
+      // ===== ŽIVÝ CENNÍK: cena a dostupnosť z Google tabuľky (tej istej ako odkaz „Cenník“) =====
+      // Stačí upraviť tabuľku – web si ju načíta pri každom otvorení. Tabuľka musí byť zdieľaná
+      // „Ktokoľvek s odkazom → Čitateľ“. Riadok tabuľky sa spáruje s odrodou podľa názvu (veľké písmená
+      // a diakritika nevadia). Stĺpce sa hľadajú podľa hlavičky: „Cena“ a „Stav“ / „Dostupnosť“ / „Sklad“.
+      // Bez hlavičky: cena = bunka ako „1,20 €“ alebo „0,80“, dostupnosť = text ako „skladom“, „vypredané“, „od apríla“.
+      // Keď sa tabuľka nenačíta (bez internetu, zmenené zdieľanie), stránka funguje ako predtým, len bez cien.
+      const CENNIK_ID = "124Q0Cf7puuIhUkxt6fgvsCA4b6CVOPREKBIC0VGdLP0",
+        CENNIK_GID = "0";
+      const CENNIK_CSV =
+        "https://docs.google.com/spreadsheets/d/" + CENNIK_ID + "/gviz/tq?tqx=out:csv&gid=" + CENNIK_GID;
+      const kluc = (x) =>
+        String(x || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "");
+      let CEN = {}; // názov odrody → { cena: "1,20 €", stav: "skladom", vypredane: false }
+      function citajCsv(t) {
+        const out = [];
+        let r = [],
+          c = "",
+          q = false;
+        for (let i = 0; i < t.length; i++) {
+          const ch = t[i];
+          if (q) {
+            if (ch === '"' && t[i + 1] === '"') (c += '"'), i++;
+            else if (ch === '"') q = false;
+            else c += ch;
+          } else if (ch === '"') q = true;
+          else if (ch === ",") r.push(c), (c = "");
+          else if (ch === "\n" || ch === "\r") {
+            if (ch === "\r" && t[i + 1] === "\n") i++;
+            r.push(c), out.push(r), (r = []), (c = "");
+          } else c += ch;
+        }
+        if (c || r.length) r.push(c), out.push(r);
+        return out;
+      }
+      const RE_CENA = /^(\d{1,3}(?:[.,]\d{1,2})?)\s*(€|eur)?\s*(\/\s*\S+)?$/i;
+      const RE_STAV = /vypredan|nedostupn|nie je|skladom|na sklade|dostupn|^od\s|pripravuj|čoskoro|^áno$|^nie$/i;
+      const RE_VYPREDANE = /vypredan|nedostupn|nie je|^nie$/i;
+      function formatCena(t, stlpecCeny) {
+        const m = String(t).trim().match(RE_CENA);
+        if (!m) return null;
+        // bez hlavičky „Cena“ berieme len zjavnú cenu (s € alebo desatinnou čiarkou), nie počet kusov
+        if (!stlpecCeny && !m[2] && !/[.,]/.test(m[1])) return null;
+        const n = parseFloat(m[1].replace(",", "."));
+        if (!(n > 0)) return null;
+        return (
+          n.toLocaleString("sk-SK", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) +
+          " €" +
+          (m[3] ? " / " + m[3].replace(/^\/\s*/, "") : "")
+        );
+      }
+      function sparujCennik(riadky) {
+        const odrody = items.map((i) => [kluc(i.n), i.n]).filter(([k]) => k.length >= 3);
+        let sCena = -1,
+          sStav = -1;
+        const out = {};
+        riadky.forEach((r) => {
+          // riadok hlavičky (aj opakovaná hlavička pri každej kategórii)
+          const h = r.map(kluc);
+          // (len presné názvy stĺpcov – „skladom“ v bunke nie je hlavička)
+          const hc = h.findIndex((x) => /^cena(zaks|ks|eur)?$/.test(x)),
+            hs = h.findIndex((x) => /^(stav|dostupnost|sklad)$/.test(x));
+          if (hc >= 0 || hs >= 0) {
+            if (hc >= 0) sCena = hc;
+            if (hs >= 0) sStav = hs;
+            return;
+          }
+          // názov odrody: presná zhoda, inak najdlhší názov odrody obsiahnutý v bunke („Paprika Slovakia“)
+          let nazov = null,
+            ni = -1,
+            presne = false,
+            dlzka = 0;
+          h.forEach((ck, ci) => {
+            if (ck.length < 3 || presne) return;
+            for (const [k, n] of odrody) {
+              if (ck === k) {
+                nazov = n;
+                ni = ci;
+                presne = true;
+                return;
+              }
+              if (k.length >= 4 && k.length > dlzka && ck.includes(k)) {
+                nazov = n;
+                ni = ci;
+                dlzka = k.length;
+              }
+            }
+          });
+          if (!nazov || (out[nazov] && out[nazov].presne && !presne)) return;
+          let cena = sCena >= 0 && sCena !== ni ? formatCena(r[sCena] || "", true) : null,
+            stav = sStav >= 0 && sStav !== ni ? String(r[sStav] || "").trim() : "";
+          r.forEach((c, ci) => {
+            const t = String(c).trim();
+            if (ci === ni || !t) return;
+            if (!cena && sCena < 0) cena = formatCena(t, false);
+            if (!stav && sStav < 0 && RE_STAV.test(t)) stav = t;
+          });
+          if (stav.length > 40) stav = stav.slice(0, 40) + "…";
+          if (cena || stav) out[nazov] = { cena, stav, vypredane: RE_VYPREDANE.test(stav), presne };
+        });
+        return out;
+      }
+      function nacitajCennik() {
+        const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+        const t = setTimeout(() => ctrl && ctrl.abort(), 8000);
+        fetch(CENNIK_CSV, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+          .then((r) => {
+            if (!r.ok) throw new Error(r.status);
+            return r.text();
+          })
+          .then((txt) => {
+            CEN = sparujCennik(citajCsv(txt));
+            if (!Object.keys(CEN).length) return;
+            const d = new Date();
+            $("cinfo").textContent =
+              "Ceny a dostupnosť podľa aktuálneho cenníka (načítané " +
+              d.getHours() +
+              ":" +
+              String(d.getMinutes()).padStart(2, "0") +
+              ").";
+            $("cinfo").hidden = false;
+            render();
+          })
+          .catch(() => {}) // bez cenníka stránka funguje ďalej
+          .finally(() => clearTimeout(t));
+      }
       let cat = "papriky";
       const $ = (id) => document.getElementById(id),
         dlg = $("dlg");
@@ -1397,7 +1633,13 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           $("ddesc").textContent = item.d;
           const chips = $("dchips");
           chips.innerHTML = "";
-          (FACTS[item.n] || []).forEach(([l, v]) => {
+          const cn = CEN[item.n];
+          const fakty = [
+            ...(cn && cn.cena ? [["Cena", cn.cena]] : []),
+            ...(cn && cn.stav ? [["Dostupnosť", cn.stav]] : []),
+            ...(FACTS[item.n] || []),
+          ];
+          fakty.forEach(([l, v]) => {
             const li = document.createElement("li");
             const b = document.createElement("b");
             b.textContent = l;
@@ -1536,6 +1778,23 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           b.querySelector(".ph").textContent = i.e;
           b.querySelector("strong").textContent = i.n;
           b.querySelector("span span").textContent = i.d;
+          const cn = CEN[i.n];
+          if (cn) {
+            const kam = b.querySelector("strong");
+            if (cn.cena) {
+              const e = document.createElement("i");
+              e.className = "cn";
+              e.textContent = cn.cena;
+              kam.after(e);
+            }
+            if (cn.stav) {
+              const e = document.createElement("i");
+              e.className = "cn st" + (cn.vypredane ? " out" : "");
+              e.textContent = cn.stav;
+              (b.querySelector(".cn") || kam).after(e);
+            }
+            if (cn.vypredane) b.classList.add("vypredane");
+          }
           const im = new Image();
           im.loading = "lazy";
           im.alt = "";
@@ -1567,6 +1826,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       };
       $("q").oninput = render;
       render();
+      nacitajCennik();
       dlg.onclick = (e) => {
         // klik na veľkú fotku z galérie ju zavrie
         if (e.target.id === "dimg" && dlg.classList.contains("big")) return dlg.close();

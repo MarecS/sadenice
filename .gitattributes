@@ -1,0 +1,10 @@
+# Konce riadkov: v gite vždy LF (Windows editor ukladá CRLF – inak by bol každý commit zmenou celého súboru)
+* text=auto eol=lf
+*.woff2 binary
+*.jpg binary
+*.jpeg binary
+*.JPG binary
+*.JPEG binary
+*.png binary
+*.webp binary
+*.avif binary
