@@ -1774,8 +1774,19 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         MAIL = "galovaivanitra@gmail.com";
       let Z = {},
         cur = null;
+      // Hlúboviny (kaleráb, kel, karfiol, brokolica, kapusta) sa predávajú po 5 ks: najmenej 5, potom 10, 15…
+      const HLUBOVINY = /^(Kaleráb|Kel |Karfiol|Brokolica|Kapusta)/;
+      const krok = (n) => (HLUBOVINY.test(n) ? 5 : 1);
+      const MAX_KS = 99;
+      /** Počet zaokrúhlený nahor na násobok kroku odrody, v rozsahu krok..max. */
+      const zPocet = (n, q) => {
+        const k = krok(n);
+        return Math.min(Math.floor(MAX_KS / k) * k, Math.max(k, Math.ceil((Number(q) || 0) / k) * k));
+      };
       try {
         Z = JSON.parse(localStorage.getItem(ZKEY) || "{}") || {};
+        // starší zoznam (pred pravidlom po 5 ks) sa zaokrúhli nahor
+        for (const n of Object.keys(Z)) Z[n] = zPocet(n, Z[n]);
       } catch (e) {
         Z = {};
       }
@@ -1797,7 +1808,13 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         const n = Object.keys(Z).length;
         $("lbar").hidden = !n;
         $("lcnt").textContent = Object.values(Z).reduce((a, b) => a + b, 0);
-        if (cur) $("dadd").textContent = Z[cur.n] ? "✔ V zozname (" + Z[cur.n] + "×), pridať ďalší" : "➕ Pridať do zoznamu";
+        if (cur) {
+          const k = krok(cur.n),
+            ks = k > 1 ? " " + k + " ks" : "";
+          $("dadd").textContent = Z[cur.n]
+            ? "✔ V zozname (" + Z[cur.n] + "×), pridať" + (ks || " ďalší")
+            : "➕ Pridať" + ks + " do zoznamu";
+        }
         if (!n && $("ldlg").open) $("ldlg").close();
       }
       function zRender() {
@@ -1827,8 +1844,8 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
         const b = e.target.closest("button");
         if (!b) return;
         const n = b.dataset.n;
-        if (b.dataset.a === "+") Z[n] = Math.min(99, Z[n] + 1);
-        if (b.dataset.a === "-") Z[n] = Math.max(1, Z[n] - 1);
+        if (b.dataset.a === "+") Z[n] = zPocet(n, Z[n] + krok(n));
+        if (b.dataset.a === "-") Z[n] = zPocet(n, Z[n] - krok(n));
         if (b.dataset.a === "x") delete Z[n];
         zSave();
         zSync();
@@ -1836,7 +1853,7 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       };
       $("dadd").onclick = () => {
         if (!cur) return;
-        Z[cur.n] = Math.min(99, (Z[cur.n] || 0) + 1);
+        Z[cur.n] = zPocet(cur.n, (Z[cur.n] || 0) + krok(cur.n));
         zSave();
         zSync();
       };
