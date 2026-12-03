@@ -1420,6 +1420,9 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, "");
       let CEN = {}; // názov odrody → { cena: "1,20 €", stav: "Dostupné", trieda: "ok" | "neskor" | "out" }
+      // Po načítaní cenníka sa ukazujú len odrody, ktoré v ňom sú. Keď sa cenník nenačíta, ukážu sa všetky.
+      let cennikNacitany = false;
+      const ponuka = () => (cennikNacitany ? items.filter((i) => CEN[i.n]) : items);
 
       // --- čítanie .xlsx (zip + XML) bez knižnice ---
       async function rozbalXlsx(buf) {
@@ -1595,7 +1598,9 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
             riadky = riadkyCsv(await r.text());
           }
           CEN = sparujCennik(riadky);
-          if (!Object.keys(CEN).length) return;
+          if (!Object.keys(CEN).length) return; // nič sa nespárovalo (zmenená tabuľka) → radšej ukáž všetko
+          cennikNacitany = true;
+          kategorie();
           const d = new Date();
           $("cinfo").textContent =
             "Ceny a dostupnosť podľa aktuálneho cenníka (načítané " +
@@ -1614,15 +1619,22 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       let cat = "papriky";
       const $ = (id) => document.getElementById(id),
         dlg = $("dlg");
-      const cnt = (k) => items.filter((i) => i.k === k).length;
-      $("cats").innerHTML =
-        Object.entries(C)
-          .map(
-            ([k, v]) =>
-              `<button class="cat" data-k="${k}" aria-pressed="${k === cat}"><i>${v[0]}</i>${v[1]}<b>${cnt(k)}</b></button>`,
-          )
-          .join("") +
-        `<button class="cat" data-k="all" aria-pressed="false"><i>🌱</i>Všetko<b>${items.length}</b></button>`;
+      function kategorie() {
+        const p = ponuka();
+        const cnt = (k) => p.filter((i) => i.k === k).length;
+        // kategória, v ktorej po načítaní cenníka nič neostalo, sa skryje
+        if (cat !== "all" && !cnt(cat)) cat = "all";
+        $("cats").innerHTML =
+          Object.entries(C)
+            .filter(([k]) => cnt(k))
+            .map(
+              ([k, v]) =>
+                `<button class="cat" data-k="${k}" aria-pressed="${k === cat}"><i>${v[0]}</i>${v[1]}<b>${cnt(k)}</b></button>`,
+            )
+            .join("") +
+          `<button class="cat" data-k="all" aria-pressed="${cat === "all"}"><i>🌱</i>Všetko<b>${p.length}</b></button>`;
+      }
+      kategorie();
       // ===== DOPLŇUJÚCE ÚDAJE K ODRODÁM (zobrazia sa v okne po kliknutí) =====
       const FACTS = {
         Zomok: [["Pôvod", "stará maďarská odroda"], ["Zrelosť", "skorá"], ["Výška", "~150 cm"], ["Plod", "okrúhly až oválny, do 100 g"]],
@@ -1861,17 +1873,18 @@ Jahody stálorodiace|Plodia opakovane od júna až do jesene|Blog_cover_jahody_1
       }
       function render() {
         const q = $("q").value.trim().toLowerCase();
+        const p = ponuka();
         const list = q
-          ? items.filter((i) => i.n.toLowerCase().includes(q))
+          ? p.filter((i) => i.n.toLowerCase().includes(q))
           : cat === "all"
-            ? items
-            : items.filter((i) => i.k === cat);
+            ? p
+            : p.filter((i) => i.k === cat);
         $("sub").textContent = q
           ? list.length
             ? "Výsledky hľadania: " + list.length
             : "Nič sa nenašlo. Skúste iný názov."
           : cat === "all"
-            ? "Všetky odrody (" + items.length + ")"
+            ? "Všetky odrody (" + p.length + ")"
             : C[cat][2];
         const box = $("list");
         box.innerHTML = "";
